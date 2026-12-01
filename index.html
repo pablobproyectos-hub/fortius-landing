@@ -557,18 +557,15 @@
               <li>Varios entrenadores en la misma cuenta</li>
             </ul>
           </div>
-          <!-- Netlify Forms: Netlify detecta este formulario al publicar (data-netlify) y manda cada pedido por mail.
-               El campo "subject" fija el asunto del mail; "bot-field" es la trampa para bots (netlify-honeypot). -->
-          <form class="form" id="prueba" name="prueba" method="POST" action="/gracias.html" data-netlify="true" netlify-honeypot="bot-field">
-            <input type="hidden" name="form-name" value="prueba">
-            <input type="hidden" name="subject" value="Nuevo pedido de prueba de Fortius">
-            <p hidden><label>No completar este campo <input name="bot-field"></label></p>
-            <label class="field">Tu nombre<input name="nombre" autocomplete="name" required></label>
-            <label class="field">Gimnasio<input name="gimnasio" autocomplete="organization" required></label>
-            <label class="field">Cantidad de alumnos<select name="alumnos" required><option value="">Elegí una opción</option><option>Hasta 40</option><option>Entre 41 y 80</option><option>Entre 81 y 150</option><option>Más de 150</option></select></label>
-            <label class="field">WhatsApp<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 351 555-1234" required></label>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">Probá 20 días gratis</button><a class="link" href="https://wa.me/5493571313949?text=%C2%A1Hola%20equipo%20Fortius%21%20%F0%9F%92%AA%20Quiero%20arrancar%20la%20prueba%20de%2020%20d%C3%ADas%20en%20mi%20gimnasio.%20%C2%BFC%C3%B3mo%20hacemos%20para%20empezar%20a%20entrenar%20con%20la%20app%3F" target="_blank" rel="noopener">O escribinos por WhatsApp</a></div>
-            <p class="t-small muted aviso-datos">Te escribimos por WhatsApp para activar tu prueba. Usamos tus datos solo para eso: <a href="privacidad.html">Política de Privacidad</a>.</p>
+          <!-- Pedido de prueba: no hay servidor. El script del final arma el mensaje con estos campos y abre
+               WhatsApp con el texto ya escrito. Sin JavaScript, el formulario abre el chat con el texto de "text". -->
+          <form class="form" id="prueba" method="GET" action="https://wa.me/5493571313949" target="_blank" rel="noopener">
+            <input type="hidden" name="text" value="¡Hola equipo Fortius! 💪 Quiero arrancar la prueba de 20 días en mi gimnasio.">
+            <label class="field">Tu nombre<input id="prueba-nombre" autocomplete="name" maxlength="80" required></label>
+            <label class="field">Gimnasio<input id="prueba-gimnasio" autocomplete="organization" maxlength="80" required></label>
+            <label class="field field--full">Cantidad de alumnos<select id="prueba-alumnos" required><option value="">Elegí una opción</option><option>Hasta 40</option><option>Entre 41 y 80</option><option>Entre 81 y 150</option><option>Más de 150</option></select></label>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Pedir la prueba por WhatsApp</button></div>
+            <p class="t-small muted aviso-datos">Se abre WhatsApp con tu pedido escrito: solo tocá Enviar. Usamos tus datos solo para activar tu prueba: <a href="privacidad.html">Política de Privacidad</a>.</p>
           </form>
         </div>
         <article class="card card--plan is-featured span-6 start-7">
@@ -655,5 +652,23 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="assets/motion/pasos.js" defer></script>
+<script>
+  // Pedido de prueba: abre WhatsApp con los datos del formulario ya escritos.
+  (function () {
+    var form = document.getElementById('prueba');
+    function valor(id) { return document.getElementById(id).value.trim(); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var texto = form.elements.text.value +
+        '\n\nNombre: ' + valor('prueba-nombre') +
+        '\nGimnasio: ' + valor('prueba-gimnasio') +
+        '\nAlumnos: ' + valor('prueba-alumnos');
+      var url = form.action + '?text=' + encodeURIComponent(texto);
+      var ventana = window.open(url, '_blank');
+      if (ventana) ventana.opener = null;
+      else window.location.href = url; // ventana emergente bloqueada
+    });
+  })();
+</script>
 </body>
 </html>

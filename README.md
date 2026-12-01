@@ -12,10 +12,12 @@ Y abrí la dirección que muestra (por defecto `http://localhost:3000`).
 
 ## Publicarla
 
-En Netlify (o cualquier hosting estático):
+En Cloudflare Pages (o cualquier hosting estático), conectado al repo de GitHub:
 
+- **Production branch:** `main`
+- **Framework preset:** None
 - **Build command:** vacío
-- **Publish directory:** `.`
+- **Build output directory:** `/`
 
 Cada `git push` a `main` vuelve a publicar el sitio.
 
@@ -27,13 +29,13 @@ Cada `git push` a `main` vuelve a publicar el sitio.
 - `assets/app/`: capturas reales de la app de Fortius (con datos de demostración) y el logo.
 - El resto de `assets/`: el sistema de estilos y animaciones de la skill design-taste-frontend (solo los archivos que la página usa).
 
-## Pedidos de prueba (Netlify Forms)
+## Pedidos de prueba (WhatsApp)
 
-Los botones "Probá 20 días gratis" llevan al principio de la sección Precio (`#precio`), donde está el formulario de prueba (`#prueba`): nombre, gimnasio, cantidad de alumnos y WhatsApp. Netlify lo detecta solo al publicar (`data-netlify="true"`) y, al enviarlo, el visitante ve `gracias.html`.
+Los botones "Probá 20 días gratis" llevan al principio de la sección Precio (`#precio`), donde está el formulario de prueba (`#prueba`): nombre, gimnasio y cantidad de alumnos. Al enviarlo se abre WhatsApp con esos datos ya escritos y el visitante solo toca Enviar. No se guarda nada en el sitio ni se manda ningún mail.
 
-Para que cada pedido te llegue por mail: en Netlify, **Site configuration → Forms → Form notifications → Add notification → Email notification**, formulario `prueba`, tu mail. El asunto es "Nuevo pedido de prueba de Fortius". Todos los pedidos quedan además en la pestaña **Forms** del sitio.
+El número está en el `action` del formulario y el saludo en el campo oculto `text`.
 
 ## Contacto en la página
 
-- WhatsApp (3571 31-3949) en el formulario, las preguntas frecuentes, el pie y la página de gracias, con un mensaje ya escrito.
+- WhatsApp (3571 31-3949) en el formulario, las preguntas frecuentes y el pie, con un mensaje ya escrito.
 - El mail fortiusgymapp@gmail.com en el pie.
