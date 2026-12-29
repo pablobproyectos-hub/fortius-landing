@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fortius: software para gimnasios y sus profes</title>
-<meta name="description" content="Fortius es el software para gimnasios: rutinas con un QR por rutina, planes por actividad, cuotas, estadísticas e informe mensual en PDF. 20 días gratis, después lo mismo que 2 a 6 cuotas de tu gimnasio por mes.">
+<meta name="description" content="Fortius es el software para gimnasios: rutinas con un QR por rutina, planes por actividad, cuotas, estadísticas e informe mensual en PDF. 20 días gratis y después desde $60.000 ARS por mes.">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="icon" type="image/svg+xml" href="assets/app/fortius.svg">
@@ -189,7 +189,7 @@
        título y bajada, después el precio, después el formulario */
     #precio .grid--top > .stack-4 { display: contents; }
     #precio .grid--top > .stack-4 > * { grid-column: 1 / -1; min-width: 0; }
-    #precio .grid--top > .stack-4 > :not(form) { order: -3; }
+    #precio .grid--top > .stack-4 > :is(h2, .t-lead) { order: -3; }
     #precio .card--plan { order: -2; }
     #precio .grid--top > .stack-4 > .plan-incluye { order: -1; }
   }
@@ -229,6 +229,13 @@
      alta que esa columna y dejaba un hueco vacío al costado) */
   .plan-incluye { display: grid; gap: var(--s-4); }
   .plan-incluye .plan-incluye__titulo { font-weight: 600; margin: 0; }
+
+  .calculadora-precio .field { grid-template-rows: 1fr auto; }
+  .calculadora-precio input[type="number"] { width: 100%; min-width: 0; min-height: 44px; font-size: max(16px, 1em); }
+  .calculadora-precio__turnos { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; cursor: pointer; }
+  .calculadora-precio__turnos input { width: 20px; height: 20px; margin: 0; }
+  .calculadora-precio output { display: grid; gap: var(--s-2); padding: var(--s-4); background: var(--p-bg); border-radius: var(--r-md); }
+  .calculadora-precio output strong { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
   /* preguntas: título arriba y las preguntas en dos columnas a todo el ancho (antes iban en media
      pantalla, con la otra mitad vacía) */
@@ -510,7 +517,7 @@
           <h3>Turnos y horarios</h3>
           <p class="muted">Para las clases con cupo: Pilates, Spinning, funcional o lo que dictes.</p>
           <p class="price"><span class="t-stat">+1 cuota</span><span class="muted">por mes</span></p>
-          <p class="t-small muted">Si tu cuota es de $45.000, Turnos suma $45.000 por mes. Mínimo de $40.000, igual que en el <a class="link" href="#precio">precio de Fortius</a>.</p>
+          <p class="t-small muted">Si tu cuota de referencia es de $45.000, Turnos suma $45.000 por mes. Se aplica el mismo piso de $30.000 ARS por cuota que en el <a class="link" href="#precio">precio de Fortius</a>.</p>
           <ul class="checks">
             <li>Horarios de cada actividad por día, con su cupo, y días sin clases por feriado o cierre</li>
             <li>Turnos fijos de cada alumno, hasta los días de su plan</li>
@@ -557,6 +564,25 @@
               <li>Varios entrenadores en la misma cuenta</li>
             </ul>
           </div>
+          <section class="card stack-4 calculadora-precio" aria-labelledby="calculadora-precio-h">
+            <h3 id="calculadora-precio-h">Calculá tu precio mensual</h3>
+            <div class="form">
+              <label class="field">Alumnos activos
+                <input id="calculo-alumnos" type="number" inputmode="numeric" min="0" step="1" required>
+              </label>
+              <label class="field">Valor mensual del segundo plan más caro (ARS)
+                <input id="calculo-cuota" type="number" inputmode="numeric" min="1" step="1" required aria-describedby="calculo-ayuda">
+              </label>
+              <p class="t-small muted" id="calculo-ayuda">Si tenés un solo precio, ingresá ese. Si varios planes valen lo mismo, contá ese precio una sola vez.</p>
+              <label class="field--full calculadora-precio__turnos">
+                <input id="calculo-turnos" type="checkbox"> Incluir Turnos y horarios
+              </label>
+            </div>
+            <output for="calculo-alumnos calculo-cuota calculo-turnos" aria-atomic="true">
+              <strong id="calculo-total">Total mensual estimado</strong>
+              <span class="t-small muted" id="calculo-desglose">Ingresá la cantidad de alumnos y el precio del plan en pesos enteros.</span>
+            </output>
+          </section>
           <!-- Pedido de prueba: no hay servidor. El script del final arma el mensaje con estos campos y abre
                WhatsApp con el texto ya escrito. Sin JavaScript, el formulario abre el chat con el texto de "text". -->
           <form class="form" id="prueba" method="GET" action="https://wa.me/5493571313949" target="_blank" rel="noopener">
@@ -571,7 +597,8 @@
         <article class="card card--plan is-featured span-6 start-7">
           <h3>Fortius</h3>
           <p class="muted plan-para">Para tu gimnasio, con todos tus profes</p>
-          <p class="price"><span class="t-stat">2 a 6 cuotas</span><span class="muted">por mes</span></p>
+          <p class="price"><span class="t-stat">2 a 6 cuotas</span><span class="muted">de tu gimnasio</span></p>
+          <p><strong>Desde $60.000 ARS por mes</strong></p>
           <ul class="rows plan-pagos">
             <li><span class="rows__name">Hasta 40 alumnos</span><span class="rows__value">2 cuotas</span></li>
             <li><span class="rows__name">De 41 a 80 alumnos</span><span class="rows__value">3 cuotas</span></li>
@@ -579,12 +606,17 @@
             <li><span class="rows__name">De 121 a 150 alumnos</span><span class="rows__value">5 cuotas</span></li>
             <li><span class="rows__name">Más de 150 alumnos</span><span class="rows__value">6 cuotas</span></li>
           </ul>
-          <p class="t-small muted">Cada cuota vale lo que tu segundo plan más caro, con un mínimo de $40.000 por cuota. Cuentan los planes de todas tus actividades, sin los descuentos por combo. Si subís tu cuota, el precio acompaña: no hay otros aumentos. Pagando 6 meses, 10% menos; 12 meses, 20% menos. Cada <a class="link" href="#extras">paquete extra</a> suma 1 cuota más por mes.</p>
+          <p class="t-small muted">El tramo se revisa mes a mes según tus alumnos activos. Si cruzás un límite, el próximo cálculo usa el nuevo tramo, tanto si subís como si bajás.</p>
+          <p class="t-small muted">La cuota de referencia es el segundo monto distinto más alto entre los planes sin archivar de todas tus actividades, sin descuentos por combo. Si tenés un solo precio, usamos ese. Cada cuota tiene un piso de $30.000 ARS. Cada <a class="link" href="#extras">paquete extra</a> suma 1 cuota más por mes.</p>
+          <ul class="rows plan-pagos" aria-label="Descuentos por pago anticipado">
+            <li><span class="rows__name">Pago anticipado por 6 meses</span><span class="rows__value">10% menos</span></li>
+            <li><span class="rows__name">Pago anticipado por 12 meses</span><span class="rows__value">20% menos</span></li>
+          </ul>
           <!-- Ejemplos con la regla de backend/src/config/precioFortius.js (mínimo POR cuota). -->
           <div class="plan-ejemplo">
             <p class="plan-ejemplo__titulo">Por ejemplo</p>
             <p>60 alumnos, cuota de $45.000: <span class="nowrap">3 × $45.000 = <strong>$135.000</strong> por mes.</span></p>
-            <p>30 alumnos, cuota de $25.000: <span class="nowrap">2 × $40.000 = <strong>$80.000</strong> por mes.</span></p>
+            <p>30 alumnos, cuota de $25.000: <span class="nowrap">2 × $30.000 = <strong>$60.000</strong> por mes.</span></p>
             <p>60 alumnos, cuota de $45.000 y el paquete de Turnos: <span class="nowrap">(3 + 1) × $45.000 = <strong>$180.000</strong> por mes.</span></p>
           </div>
         </article>
@@ -607,9 +639,9 @@
           <div class="faq__item"><h3>¿Cómo entra el alumno la primera vez?</h3><p>Pone su documento una vez y entra directo durante 30 días.</p></div>
           <div class="faq__item"><h3>¿Cómo sé quién debe la cuota?</h3><p>Vence 30 días después del último pago y aparece en Cuotas vencidas.</p></div>
           <div class="faq__item"><h3>¿Sirve si tengo Pilates, Spinning u otras clases?</h3><p>Sí. Cargás cada actividad con sus planes y precios, y descuentos si combinan. Para turnos con cupo está el paquete <a class="link" href="#extras">Turnos y horarios</a>.</p></div>
-          <div class="faq__item"><h3>¿Cuánto cuestan los paquetes extra?</h3><p>Cada uno suma 1 cuota más por mes, con la misma cuota que el resto de Fortius. Solo pagás los que activás.</p></div>
+          <div class="faq__item"><h3>¿Cuánto cuestan los paquetes extra?</h3><p>Cada paquete que activás suma 1 cuota más por mes, con la misma referencia y el mismo piso de $30.000 ARS por cuota.</p></div>
           <div class="faq__item"><h3>¿Puedo cargar mis propios ejercicios?</h3><p>Sí. El catálogo es de tu gimnasio, con categorías y video.</p></div>
-          <div class="faq__item"><h3>¿Qué pasa cuando terminan los 20 días?</h3><p>Si te sirve, pagás lo mismo que 2 a 6 cuotas de tu gimnasio por mes. Si no, no pagás nada.</p></div>
+          <div class="faq__item"><h3>¿Qué pasa cuando terminan los 20 días?</h3><p>Si seguís usando Fortius, el abono base va de 2 a 6 cuotas, desde $60.000 ARS por mes. Revisamos el tramo cada mes según tus alumnos activos. Si no seguís, no pagás nada.</p></div>
           <div class="faq__item"><h3>¿Puede haber varios entrenadores?</h3><p>Sí. Cada profe entra con su cuenta y ve los mismos alumnos.</p></div>
         </div>
       </div>
@@ -652,6 +684,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="assets/motion/pasos.js" defer></script>
+<script src="assets/calculadora-precio.js" defer></script>
 <script>
   // Pedido de prueba: abre WhatsApp con los datos del formulario ya escritos.
   (function () {
