@@ -230,12 +230,43 @@
   .plan-incluye { display: grid; gap: var(--s-4); }
   .plan-incluye .plan-incluye__titulo { font-weight: 600; margin: 0; }
 
+  .card.calculadora-precio { gap: var(--s-4); }
   .calculadora-precio .field { grid-template-rows: 1fr auto; }
-  .calculadora-precio input[type="number"] { width: 100%; min-width: 0; min-height: 44px; font-size: max(16px, 1em); }
-  .calculadora-precio__turnos { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; cursor: pointer; }
-  .calculadora-precio__turnos input { width: 20px; height: 20px; margin: 0; }
-  .calculadora-precio output { display: grid; gap: var(--s-2); padding: var(--s-4); background: var(--p-bg); border-radius: var(--r-md); }
-  .calculadora-precio output strong { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .calculadora-precio input[type="number"] { min-width: 0; min-height: 44px; font-size: max(16px, 1em); font-variant-numeric: tabular-nums; }
+  .calculadora-precio__importe { position: relative; display: block; }
+  .calculadora-precio__importe > span {
+    position: absolute; inset-inline-start: var(--s-3); inset-block-start: 50%; transform: translateY(-50%);
+    color: var(--muted); pointer-events: none;
+  }
+  .field .calculadora-precio__importe input { padding-inline-start: calc(var(--s-3) + 1.35em); }
+  .calculadora-precio__turnos {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 44px;
+    padding: var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+    background: var(--p-bg); cursor: pointer;
+  }
+  .calculadora-precio__turnos > span { display: grid; }
+  .calculadora-precio__turnos:has(input:checked) { border-color: var(--action); }
+  .calculadora-precio__turnos:has(input:focus-visible) { outline: 2px solid var(--action); outline-offset: 2px; }
+  @media (forced-colors: none) {
+    .calculadora-precio__turnos input {
+      appearance: none; flex: none; display: flex; align-items: center; justify-content: flex-start;
+      inline-size: 44px; block-size: 26px; margin: 0; padding: 3px;
+      border: 1px solid var(--muted); border-radius: 999px; background: var(--card); cursor: inherit;
+    }
+    .calculadora-precio__turnos input::before {
+      content: ""; inline-size: 18px; block-size: 18px; border-radius: 50%; background: var(--muted);
+    }
+    .calculadora-precio__turnos input:checked { justify-content: flex-end; border-color: var(--action-ink); background: var(--action); }
+    .calculadora-precio__turnos input:checked::before { background: var(--action-ink); }
+    .calculadora-precio__turnos input:focus-visible { outline: none; }
+  }
+  .calculadora-precio output {
+    display: grid; gap: var(--s-1); padding: var(--s-4); background: var(--p-bg); border-radius: var(--r-md);
+  }
+  .calculadora-precio output strong {
+    font: 700 clamp(24px, 2vw + 12px, 36px)/1.05 var(--font-display);
+    font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+  }
 
   /* preguntas: título arriba y las preguntas en dos columnas a todo el ancho (antes iban en media
      pantalla, con la otra mitad vacía) */
@@ -564,22 +595,30 @@
               <li>Varios entrenadores en la misma cuenta</li>
             </ul>
           </div>
-          <section class="card stack-4 calculadora-precio" aria-labelledby="calculadora-precio-h">
+          <section class="card is-featured calculadora-precio" aria-labelledby="calculadora-precio-h">
             <h3 id="calculadora-precio-h">Calculá tu precio mensual</h3>
             <div class="form">
               <label class="field">Alumnos activos
-                <input id="calculo-alumnos" type="number" inputmode="numeric" min="0" step="1" required>
+                <input id="calculo-alumnos" type="number" inputmode="numeric" min="0" step="1" placeholder="Ej. 60" required>
               </label>
-              <label class="field">Valor mensual del segundo plan más caro (ARS)
-                <input id="calculo-cuota" type="number" inputmode="numeric" min="1" step="1" required aria-describedby="calculo-ayuda">
+              <label class="field">Cuota del segundo plan más caro (ARS)
+                <span class="calculadora-precio__importe">
+                  <span aria-hidden="true">$</span>
+                  <input id="calculo-cuota" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej. 45000" required aria-describedby="calculo-ayuda">
+                </span>
               </label>
               <p class="t-small muted" id="calculo-ayuda">Si tenés un solo precio, ingresá ese. Si varios planes valen lo mismo, contá ese precio una sola vez.</p>
               <label class="field--full calculadora-precio__turnos">
-                <input id="calculo-turnos" type="checkbox"> Incluir Turnos y horarios
+                <span>
+                  <span id="calculo-turnos-nombre">Incluir Turnos y horarios</span>
+                  <span class="t-small muted" id="calculo-turnos-costo">+1 cuota por mes</span>
+                </span>
+                <input id="calculo-turnos" type="checkbox" role="switch" aria-labelledby="calculo-turnos-nombre" aria-describedby="calculo-turnos-costo">
               </label>
             </div>
             <output for="calculo-alumnos calculo-cuota calculo-turnos" aria-atomic="true">
-              <strong id="calculo-total">Total mensual estimado</strong>
+              <b>Total mensual estimado</b>
+              <strong id="calculo-total" hidden></strong>
               <span class="t-small muted" id="calculo-desglose">Ingresá la cantidad de alumnos y el precio del plan en pesos enteros.</span>
             </output>
           </section>
@@ -606,8 +645,8 @@
             <li><span class="rows__name">De 121 a 150 alumnos</span><span class="rows__value">5 cuotas</span></li>
             <li><span class="rows__name">Más de 150 alumnos</span><span class="rows__value">6 cuotas</span></li>
           </ul>
-          <p class="t-small muted">El tramo se revisa mes a mes según tus alumnos activos. Si cruzás un límite, el próximo cálculo usa el nuevo tramo, tanto si subís como si bajás.</p>
-          <p class="t-small muted">La cuota de referencia es el segundo monto distinto más alto entre los planes sin archivar de todas tus actividades, sin descuentos por combo. Si tenés un solo precio, usamos ese. Cada cuota tiene un piso de $30.000 ARS. Cada <a class="link" href="#extras">paquete extra</a> suma 1 cuota más por mes.</p>
+          <p class="t-small muted">Cada mes, calculamos el precio de Fortius según cuántos alumnos activos tiene tu gimnasio. Si pagás 6 o 12 meses por adelantado, el precio queda fijo durante ese período aunque cambie la cantidad de alumnos.</p>
+          <p class="t-small muted">Para calcular cada cuota, usamos el precio mensual del segundo plan más caro de tu gimnasio. Si varios planes valen lo mismo, contamos ese precio una sola vez. Si tenés un solo precio, usamos ese. El mínimo por cuota es de $30.000 ARS y cada <a class="link" href="#extras">paquete extra</a> suma una cuota por mes.</p>
           <ul class="rows plan-pagos" aria-label="Descuentos por pago anticipado">
             <li><span class="rows__name">Pago anticipado por 6 meses</span><span class="rows__value">10% menos</span></li>
             <li><span class="rows__name">Pago anticipado por 12 meses</span><span class="rows__value">20% menos</span></li>

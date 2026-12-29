@@ -15,8 +15,13 @@
   const turnos = document.getElementById('calculo-turnos');
   const total = document.getElementById('calculo-total');
   const desglose = document.getElementById('calculo-desglose');
-  const tituloInicial = total.textContent;
   const ayudaInicial = desglose.textContent;
+
+  function mostrarResultado(monto, detalle) {
+    total.textContent = monto;
+    total.hidden = monto === '';
+    desglose.textContent = detalle;
+  }
 
   function actualizar() {
     const cantidad = alumnos.valueAsNumber;
@@ -25,8 +30,7 @@
       && Number.isSafeInteger(cantidad) && Number.isSafeInteger(valor);
 
     if (!datosValidos) {
-      total.textContent = tituloInicial;
-      desglose.textContent = ayudaInicial;
+      mostrarResultado('', ayudaInicial);
       return;
     }
 
@@ -35,8 +39,7 @@
     const adicionalTurnos = turnos.checked ? cuota : 0;
     const monto = cuota * tramo.cuotas + adicionalTurnos;
     if (!Number.isSafeInteger(monto)) {
-      total.textContent = tituloInicial;
-      desglose.textContent = 'Ingresá un precio menor para calcular el total.';
+      mostrarResultado('', 'Ingresá un precio menor para calcular el total.');
       return;
     }
 
@@ -45,8 +48,7 @@
       moneda(cuota) + ' por cuota' + (valor < cuotaMinima ? ' (piso aplicado)' : ''),
     ];
     if (turnos.checked) detalle.push('Turnos y horarios +' + moneda(adicionalTurnos));
-    total.textContent = moneda(monto) + ' por mes';
-    desglose.textContent = detalle.join(' · ');
+    mostrarResultado(moneda(monto) + ' por mes', detalle.join(' · '));
   }
 
   alumnos.addEventListener('input', actualizar);

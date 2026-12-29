@@ -476,7 +476,7 @@ html:is([data-buttons="pill"], [data-buttons="arrow"]) .btn:hover::after { trans
 .card.card--open { --c-pad: 0px; background: none; border: 0; box-shadow: none; padding: 0; overflow: visible; }
 .card.card--open > .panel { margin: var(--s-5) 0 0; border-radius: var(--r-lg); }
 .card.card--open > .panel--top { margin: 0 0 var(--s-5); }
-.card--plan.is-featured { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
+.card.is-featured { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
 /* cards.css (linked after this file) sets .card { gap: 0 } for feature cards; a plan keeps its 16px rows */
 .card.card--plan { gap: var(--s-4); }
 
